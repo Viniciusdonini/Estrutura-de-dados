@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <locale.h>
 #include <stdbool.h>
-
+#include <string.h>
 
 
 typedef int Tipo_Chave;
@@ -139,7 +139,19 @@ void Reinicializar_Lista(Lista *L){
     L->inicio = NULL;
 }
 
+void Contar_Alunos_Curso(Lista *L, char curso[]){
+    PONT aux = L->inicio;
+    int contador = 0;
 
+    while(aux != NULL){
+        if(strcmp(aux->r.curso, curso) == 0){
+            contador++;
+        }
+        aux = aux->proximo;
+    }
+
+    printf("\nTotal de alunos no curso %s: %d\n", curso, contador);
+}
 
 int main(){
     setlocale(LC_ALL, "");
@@ -157,6 +169,7 @@ int main(){
         printf("2 - Remover aluno\n");
         printf("3 - Buscar aluno\n");
         printf("4 - Listar alunos\n");
+        printf("5 - Contar alunos por curso\n");
         printf("Digite a opcao: ");
         scanf("%d", &opcao);
 
@@ -198,6 +211,12 @@ int main(){
 
             case 4:
                 Imprimir_Lista(&L);
+                break;
+
+            case 5:
+                printf("Digite o nome do curso: ");
+                scanf(" %[^\n]", a.curso);
+                Contar_Alunos_Curso(&L, a.curso);
                 break;
 
             default:
