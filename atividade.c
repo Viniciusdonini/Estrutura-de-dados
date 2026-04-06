@@ -11,6 +11,7 @@ typedef struct{
     Tipo_Chave chave;
     char nome[50];
     char curso[50];
+    float mensalidade;
 }Registro;
 
 typedef struct Aux_Elemento{
@@ -107,6 +108,7 @@ void Imprimir_Lista(Lista *L){
 
         aux = aux->proximo;
     }
+    printf("\nMensalidade: %.2f", aux->r.mensalidade);
     printf("\n");
 }
 
@@ -153,6 +155,18 @@ void Contar_Alunos_Curso(Lista *L, char curso[]){
     printf("\nTotal de alunos no curso %s: %d\n", curso, contador);
 }
 
+void Calcular_Faturamento(Lista *L){
+    PONT aux = L->inicio;
+    float total = 0;
+
+    while(aux != NULL){
+        total += aux->r.mensalidade;
+        aux = aux->proximo;
+    }
+
+    printf("\nFaturamento total mensal: R$ %.2f\n", total);
+}
+
 int main(){
     setlocale(LC_ALL, "");
 
@@ -170,6 +184,7 @@ int main(){
         printf("3 - Buscar aluno\n");
         printf("4 - Listar alunos\n");
         printf("5 - Contar alunos por curso\n");
+        printf("6 - Calcular faturamento mensal\n");
         printf("Digite a opcao: ");
         scanf("%d", &opcao);
 
@@ -186,6 +201,9 @@ int main(){
 
                 printf("Curso: ");
                 scanf(" %[^\n]", a.curso);
+
+                printf("Mensalidade: ");
+                scanf("%f", &a.mensalidade);
 
                 if(Inserir_Elemento_Lista(&L, a))
                     printf("Aluno cadastrado com sucesso!\n");
@@ -217,6 +235,10 @@ int main(){
                 printf("Digite o nome do curso: ");
                 scanf(" %[^\n]", a.curso);
                 Contar_Alunos_Curso(&L, a.curso);
+                break;
+
+            case 6:
+                Calcular_Faturamento(&L);
                 break;
 
             default:
